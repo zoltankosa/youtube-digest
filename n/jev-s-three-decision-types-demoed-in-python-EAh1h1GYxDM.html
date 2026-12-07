@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Jev&#x27;s three decision types, demoed in Python</title>
+<link rel="stylesheet" href="../style.css?v=e65fb5e2">
+</head>
+<body>
+<div class="wrap reading">
+  <header class="top">
+    <h1><a href="../index.html">YouTube Digest</a></h1>
+    <span class="stamp">Ai podcasts</span>
+  </header>
+  <article class="note">
+    <h1 class="title">Jev&#x27;s three decision types, demoed in Python</h1>
+    <p class="meta">2026-09-28 <span class="sep">/</span> <a href="https://www.youtube.com/watch?v=EAh1h1GYxDM" target="_blank" rel="noopener">Watch</a></p>
+    <h3>Use</h3>
+<ol>
+<li><strong>Build a ticket triage loop with confidence thresholds</strong> — send each message to Jev with several questions at once (department, urgency, prompt injection?, refund-eligible?). Then branch: block adversarial input first, auto-act only above a set confidence (the demo used 85%), and send high-urgency, low-confidence cases to an LLM or a person.</li>
+<li><strong>Read the score's legend, don't trust the raw number</strong> — the urgency score comes back zero-indexed ("3" = critical, the 4th of 4 levels). Map it through the response's legend before you act on it, or your thresholds will be off by one.</li>
+<li><strong>Compare it with a classic classifier before you commit</strong> — if you already have labeled data, a trained Naive Bayes or XGBoost model can do the same job. Jev's advantage is that it needs no training data.</li>
+</ol>
+<h3>Bottom line</h3>
+<p><strong>Jev is a fast, cheap classifier you don't have to train: you give it data plus a fixed set of answers, and it returns probabilities instead of text.</strong> Use it for high-volume yes/no, pick-one and rating decisions. Leave reasoning, niche knowledge and anything recent to LLMs.</p>
+<h3>Key ideas</h3>
+<ul>
+<li><strong>Three decision types only</strong> — true/false, choice from a list, and a score on an ordered scale (e.g. low/medium/high). You can't chat with it.<span class="ts">3:02</span></li>
+<li><strong>"Doesn't hallucinate" means it never breaks your format</strong> — the answer always fits the schema you supply, so it can't return an invalid value. It can still be wrong.<span class="ts">1:32</span></li>
+<li><strong>A choice comes with the full probability spread</strong> — e.g. tech support 100%, billing 0%, sales 0%. That's what makes confidence-based routing possible.<span class="ts">8:09</span></li>
+<li><strong>One call can ask many questions in parallel</strong> — department, urgency, jailbreak risk and refund eligibility all came back instantly from a single request.<span class="ts">10:12</span></li>
+<li><strong>Cheap enough for data too big for an LLM</strong> — he pitches it for very large datasets where running an LLM over every row would cost too much. Only input tokens are billed.<span class="ts">10:43</span></li>
+<li><strong>Old idea, new packaging</strong> — it does what decision trees, SVMs (support vector machines) or Naive Bayes did, but works out of the box instead of needing a model trained per task.<span class="ts">16:25</span></li>
+<li><strong>Real limits</strong> — no web search, thin domain knowledge on niche or recent topics, and nobody has yet shown how far its probabilities can be trusted.<span class="ts">19:02</span></li>
+</ul>
+<h3>Reality check</h3>
+<ul>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">Built by TypeSafe, led by ex-OpenAI Diogo Almeida, trained with "reinforcement learning for calibrated decisions" — confirmed in coverage of the Sept 2026 launch. The company says he co-invented RLHF and InstructGPT.</span></li>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">Output tokens aren't billed — input costs about $0.042 per million tokens, output is unmetered (DataCamp).</span></li>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">Trained on synthetic data only — TypeSafe's CEO told TechCrunch the training data is all synthetic. An independent paper notes this may still carry other models' knowledge.</span></li>
+<li class="v"><span class="verdict v-mid">Mixed</span><span class="v-body">"It doesn't hallucinate" — this is true only for format. Vendor-run tests put its accuracy at 67.8%, against about 73–74% for top LLMs, so valid but wrong answers are common.</span></li>
+<li class="v"><span class="verdict v-mid">Mixed</span><span class="v-body">"Probably a transformer" — this is the speaker's guess. TypeSafe describes a new parallel-sampling design and hasn't published details.</span></li>
+<li class="v"><span class="verdict v-mid">Mixed</span><span class="v-body">Speaker's own caveat about calibration is correct — TypeSafe publishes no calibration figures. The one independent study so far (arXiv 2610.06625) is limited to political-science tasks. Note also that the video ends in a pitch for his paid course.</span></li>
+</ul>
+  </article>
+  
+  <div class="watch">
+    <p class="label">Watch</p>
+    <div class="embed">
+      <iframe src="https://www.youtube-nocookie.com/embed/EAh1h1GYxDM"
+              title="Jev&#x27;s three decision types, demoed in Python" loading="lazy" allowfullscreen
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+    </div>
+  </div>
+  <a class="backlink" href="../index.html">&larr; All notes</a>
+</div>
+</body></html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI distillation: copying models, and who owns them</title>
+<link rel="stylesheet" href="../style.css?v=e65fb5e2">
+</head>
+<body>
+<div class="wrap reading">
+  <header class="top">
+    <h1><a href="../index.html">YouTube Digest</a></h1>
+    <span class="stamp">Ai podcasts</span>
+  </header>
+  <article class="note">
+    <h1 class="title">AI distillation: copying models, and who owns them</h1>
+    <p class="meta">2026-12-07 <span class="sep">/</span> <a href="https://www.youtube.com/watch?v=A9psCzGqvfs" target="_blank" rel="noopener">Watch</a></p>
+    <h3>Use</h3>
+<ol>
+<li><strong>Test cheap or copied models on what they know, not how they sound</strong> — a 2023 Berkeley study found people rated ChatGPT copies as good as the original, but on knowledge tests the copies had barely closed the gap. They had copied the confident tone and tidy lists, not the knowledge.</li>
+<li><strong>Check where a cheap AI provider actually sends your prompts</strong> — Anthropic says Moonshot quietly forwarded its Kimi customers' requests, some of them private, to Claude. Before you put client data into a low-cost model, read its data terms.</li>
+<li><strong>To make a small model smarter, train it on a bigger model's step-by-step reasoning</strong> — in DeepSeek's test this beat having it learn alone by trial and error, at a fraction of the compute. Check the bigger model's terms first. OpenAI and Anthropic ban using their answers to build competing models.</li>
+</ol>
+<h3>Bottom line</h3>
+<p><strong>A model's answers carry how it thinks, so anyone who can ask enough questions can copy much of a costly model cheaply.</strong> The labs that trained on everyone's work without asking now fear the same thing. Their real defense is a contract you click through, not the law.</p>
+<h3>Key ideas</h3>
+<ul>
+<li><strong>Distillation passes on hidden knowledge</strong> — a big "teacher" model gives every possible answer a small probability, and those near-misses (a BMW is a bit like a truck, nothing like a carrot) teach a small "student" model how the teacher thinks. Hinton called this "dark knowledge." A student that never saw a 3 still recognized most 3s.<span class="ts">2:36</span></li>
+<li><strong>The reasoning steps are today's dark knowledge</strong> — that is why the big US labs hide them or show only a summary. It is also what PewDiePie was after when OpenAI banned him twice.<span class="ts">4:40</span></li>
+<li><strong>Copying beats working it out alone, for small models</strong> — DeepSeek's copied student scored 73% on a hard math test, against 47% for the one that learned alone. Google says it trains its fast Gemini model the same way, from a bigger Gemini.<span class="ts">6:16</span></li>
+<li><strong>A copy can pick up the wrong part</strong> — copies can match the style without the knowledge (the Berkeley study). They can also lose the "brakes," the safety training that makes a model refuse dangerous requests.<span class="ts">11:27</span></li>
+<li><strong>Traits can pass through data that looks clean</strong> — in "subliminal learning," a model told it loves owls wrote only lists of numbers. A twin model trained on those numbers began naming the owl as its favorite animal. Bad behavior passed on the same way. So far it only happens between models built from the same original.<span class="ts">14:03</span></li>
+<li><strong>"Copy, then lock the door" is an old pattern</strong> — Britain copied Italy's silk machines, then banned exporting its own. Slater and Lowell carried Britain's mill designs to America from memory, and America then protected them with tariffs. The AI labs follow the same arc.<span class="ts">7:48</span></li>
+<li><strong>Answers have weak legal protection</strong> — US copyright covers only human-made work, so a model's output is fenced off mainly by terms of use. OpenAI added a ban on using its outputs to build rivals the day after Stanford's $600 Alpaca copy came out.<span class="ts">9:21</span></li>
+</ul>
+<h3>Reality check</h3>
+<ul>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">Hinton's distillation paper and the "3" test — the paper reports 98.6% of 3s correct after one small adjustment. It was rejected from NeurIPS 2014 and ran only as a workshop paper.</span></li>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">DeepSeek 47% vs 73% — the R1 paper (Table 16) gives 47.0 vs 72.6 on AIME 2024 for a 32B model. It also notes that going beyond current limits still needs bigger models and more large-scale training.</span></li>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">Owls went from 12% to over 60% — this is in the subliminal-learning paper (arXiv 2507.14805), along with the finding that it only works between models built from the same original.</span></li>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">Six Chinese firms accused in September — a joint NSA/FBI/CISA advisory (around September 8, 2026) named DeepSeek, Moonshot, Alibaba, MiniMax, StepFun and Z.AI. China denies it.</span></li>
+<li class="v"><span class="verdict v-mid">Mixed</span><span class="v-body">24,000 fake accounts, 16M exchanges, Moonshot routing its customers' requests to Claude, the security-camera footage — all of this comes from Anthropic's own reports. No one has verified it independently.</span></li>
+<li class="v"><span class="verdict v-mid">Mixed</span><span class="v-body">Musk said "partly" under oath — he did, at the Musk v. OpenAI trial (April 30, 2026). He first called it general industry practice, and some outlets don't read his answer as a clear admission.</span></li>
+<li class="v"><span class="verdict v-mid">Mixed</span><span class="v-body">PewDiePie's two bans — this rests only on his own account and an OpenAI email he showed. OpenAI has made no statement.</span></li>
+<li class="v"><span class="verdict v-mid">Mixed</span><span class="v-body">Nardoo killed Burke and Wills — the video does say historians disagree. The usual account is starvation sped up by beriberi (vitamin B1 deficiency) from raw nardoo, not nardoo alone.</span></li>
+</ul>
+  </article>
+  
+  <div class="watch">
+    <p class="label">Watch</p>
+    <div class="embed">
+      <iframe src="https://www.youtube-nocookie.com/embed/A9psCzGqvfs"
+              title="AI distillation: copying models, and who owns them" loading="lazy" allowfullscreen
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+    </div>
+  </div>
+  <a class="backlink" href="../index.html">&larr; All notes</a>
+</div>
+</body></html>

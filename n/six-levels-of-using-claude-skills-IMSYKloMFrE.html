@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Six levels of using Claude skills</title>
+<link rel="stylesheet" href="../style.css?v=e65fb5e2">
+</head>
+<body>
+<div class="wrap reading">
+  <header class="top">
+    <h1><a href="../index.html">YouTube Digest</a></h1>
+    <span class="stamp">Ai podcasts</span>
+  </header>
+  <article class="note">
+    <h1 class="title">Six levels of using Claude skills</h1>
+    <p class="meta">2026-12-07 <span class="sep">/</span> <a href="https://www.youtube.com/watch?v=IMSYKloMFrE" target="_blank" rel="noopener">Watch</a></p>
+    <h3>Use</h3>
+<ol>
+<li><strong>Re-test your heaviest skills without them</strong> — run one real task twice, with the skill and without it, on the current model. Keep the skill only if it wins. This follows from Anthropic's "hobbling" finding: old instructions can hold newer models back.</li>
+<li><strong>Skillify the next task you repeat</strong> — tell Claude up front: "we'll do this once together; track my corrections; at the end turn this session into a skill using skill-creator." Refine the skill each time you hit a new edge case.</li>
+<li><strong>Audit your skill descriptions</strong> — the name and description are the only parts Claude reads when it decides whether to open a skill. A vague description means a skill that never fires.</li>
+</ol>
+<h3>Bottom line</h3>
+<p><strong>Build one general agent and give it good skills, rather than many specialized agents.</strong> Then check every so often that those skills still help, because newer models often do better with fewer instructions.</p>
+<h3>Key ideas</h3>
+<ul>
+<li><strong>Model = chip, agent = operating system, skills = apps</strong> — to add a capability you install a skill. You don't build a new agent. What a general agent usually lacks is your expertise, not intelligence.<span class="ts">0:00</span></li>
+<li><strong>Over-specified skills can "hobble" stronger models</strong> — skills often encode old assumptions about what models could do. Boris Cherny, who leads Claude Code, suggests periodically stripping out CLAUDE.md files, skills and hooks to see what the bare model does.<span class="ts">13:23</span></li>
+<li><strong>Learn by doing, not by describing (level 2)</strong> — doing the task once with Claude and then converting the session into a skill captures your real corrections. A written spec misses them. This is how the speaker says advanced users build most skills.<span class="ts">6:40</span></li>
+<li><strong>Skills don't have to be step lists (level 4)</strong> — *database* skills point to your data, such as customer histories. *Artifact* skills hold a design system, so outputs come out on brand. *Definition* skills pin down one word, for example what "wildcard ideas" means. A skill can be a single sentence.<span class="ts">10:18</span></li>
+<li><strong>Visual tasks can be recorded (level 3)</strong> — in the Claude desktop app, choose + → Record a skill, then do the task while narrating as you would to a new hire. Useful for websites with no connector.<span class="ts">9:16</span></li>
+<li><strong>Skills are a portable open standard</strong> — a skill built for Claude also works in Cursor, Copilot, Codex and others, so the effort isn't tied to one vendor.<span class="ts">4:36</span></li>
+<li><strong>Borrow skills, but vet and adapt them (level 5)</strong> — the main sources are Anthropic's marketplace and Vercel's skills.sh. Have Claude browse them and recommend what fits, check a skill's safety before installing, and then tailor it to your setup.<span class="ts">12:21</span></li>
+</ul>
+<h3>Reality check</h3>
+<ul>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">"Don't build agents, build skills" comes from Anthropic engineers — Barry Zhang and Mahesh Murag gave the talk at AI Engineer Code 2025, and Anthropic published a matching blog post. The chip/OS/apps analogy is theirs.</span></li>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">Claude Code's system prompt was cut by 80% — Anthropic's own context-engineering post confirms the cut for Claude 5-generation models, with no measurable loss on its coding evaluations.</span></li>
+<li class="v"><span class="verdict v-mid">Mixed</span><span class="v-body">"Every six months, delete your CLAUDE.md, skills and hooks" — widely attributed to Cherny, but only through secondhand reports of an interview. Some versions say to re-test at each model release, not on a calendar.</span></li>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">70+ platforms use the skills standard — Anthropic's changelog and TechRepublic both give this figure. Anthropic has since handed the standard to the Linux Foundation's Agentic AI Foundation.</span></li>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">Record a skill exists — Anthropic shipped it in the Claude Cowork desktop app on July 21, 2026, for paid plans only. Anything on screen can end up in the skill, so use sample data.</span></li>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">skills.sh ranks skills by installs — it does, but listing happens automatically from install data with no review step. That makes the speaker's "vet before installing" advice more important, not optional.</span></li>
+<li class="v"><span class="verdict v-mid">Mixed</span><span class="v-body">"Fewer agents is better" — this holds for one person's workflow. The talk is about sharing expertise across tasks, not about whether separate workspaces are useful for isolation. The video is also partly a funnel for the speaker's paid community.</span></li>
+</ul>
+  </article>
+  
+  <div class="watch">
+    <p class="label">Watch</p>
+    <div class="embed">
+      <iframe src="https://www.youtube-nocookie.com/embed/IMSYKloMFrE"
+              title="Six levels of using Claude skills" loading="lazy" allowfullscreen
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+    </div>
+  </div>
+  <a class="backlink" href="../index.html">&larr; All notes</a>
+</div>
+</body></html>

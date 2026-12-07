@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Short prompts, effort levels and pass/fail checks for Claude</title>
+<link rel="stylesheet" href="../style.css?v=e65fb5e2">
+</head>
+<body>
+<div class="wrap reading">
+  <header class="top">
+    <h1><a href="../index.html">YouTube Digest</a></h1>
+    <span class="stamp">Ai podcasts</span>
+  </header>
+  <article class="note">
+    <h1 class="title">Short prompts, effort levels and pass/fail checks for Claude</h1>
+    <p class="meta">2026-12-07 <span class="sep">/</span> <a href="https://www.youtube.com/watch?v=izSnNPynvps" target="_blank" rel="noopener">Watch</a></p>
+    <h3>Use</h3>
+<ol>
+<li><strong>Replace "check your work" with a yes/no checklist.</strong> Before a task, write 3–5 tests that can only pass or fail, like "every number appears in the source" or "every post is under 150 words". Then ask Claude to report pass/fail on each, with evidence, before showing you anything. Anthropic's advice is to give Claude something it can run that comes back pass or fail.</li>
+<li><strong>Pick effort by how much you want to steer.</strong> Use low when you'll review every answer. Use medium for normal known tasks, high when the numbers must be right or a client will see it, and xhigh/max for long unattended jobs. Higher effort costs more, and it also makes more assumptions for you.</li>
+<li><strong>Ask Claude to trim your CLAUDE.md.</strong> Have it suggest a shorter version with fewer ALWAYS/NEVER rules and more context about your goals. Anthropic cut its own Claude Code system prompt by over 80% with no reported loss.</li>
+</ol>
+<h3>Bottom line</h3>
+<p><strong>Newer Claude models do better with a plain request, a little context, an example of good output and a clear test for "done" than with long role-and-steps prompt templates.</strong> The skill has moved from wording prompts to choosing effort and defining checks.</p>
+<h3>Key ideas</h3>
+<ul>
+<li><strong>The new prompt has three parts: a plain request, a bit of context and an example of what good looks like.</strong> Role lines like "you are a world-class copywriter" add little now.<span class="ts">1:32</span></li>
+<li><strong>Overspecifying can make the result worse.</strong> Karpathy says too many requirements can stop the model from doing what it would have done better on its own.<span class="ts">1:01</span></li>
+<li><strong>Tell Claude to ask questions if anything is unclear.</strong> You can then start with a short prompt and let its questions fill in the context.<span class="ts">2:03</span></li>
+<li><strong>Effort level means how much you want to be in the loop, not just how smart the answer is.</strong> This framing is Thariq's, from the Claude Code team.<span class="ts">3:05</span></li>
+<li><strong>Vague checks fail and binary checks work.</strong> "Is it professional?" can't be checked, but "does every post quote the transcript?" can. A fresh session asked to criticize the output is a second check.<span class="ts">5:10</span></li>
+<li><strong>Long chats and idle chats cost extra.</strong> As context fills up, each turn gets more expensive, so he hands off to a new chat at about 80–85% full. After a long pause the cache goes cold and Claude rereads everything.<span class="ts">8:16</span></li>
+<li><strong>The "mods" are his own free add-ons, used to get people into his community.</strong> They are an effort picker, a context-fullness meter and a cold-chat alert. Zoltán's `model-advisor.py` hook already covers the effort part.<span class="ts">7:14</span></li>
+</ul>
+<h3>Reality check</h3>
+<ul>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">: Boris Cherny's October 6 post. It said there is "no secret to prompting" and to talk to Claude like a coworker, with a what / effort / verify framework. Covered by Business Insider via Digital Today and by TechNews.</span></li>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">: Karpathy is "at Anthropic". He joined Anthropic's pre-training team in May 2026 (TechCrunch, Axios). The "shorter and dumber" quote only appears in secondary write-ups.</span></li>
+<li class="v"><span class="verdict v-mid">Mixed</span><span class="v-body">: Anthropic "deleted 80% of its instructions" with "no measurable loss". Anthropic's July 2026 post does say this about Claude Code's system prompt. But it published no evals or diff, and many rules were moved into tool descriptions and skills rather than deleted. It applies to Anthropic's own prompt, not proof that your CLAUDE.md should shrink 80%.</span></li>
+<li class="v"><span class="verdict v-mid">Mixed</span><span class="v-body">: Opus 5.5 "reviews its own work without you asking", so "verify before you respond" is wasted. Thariq's own tests found self-checking grows mostly with effort level. At low effort, asking can still matter.</span></li>
+<li class="v"><span class="verdict v-mid">Mixed</span><span class="v-body">: Chats go "cold" after 60 minutes. The 1-hour cache applies to the main conversation on subscription plans. On API keys and for subagents the default is 5 minutes, and it varies by version.</span></li>
+</ul>
+  </article>
+  
+  <div class="watch">
+    <p class="label">Watch</p>
+    <div class="embed">
+      <iframe src="https://www.youtube-nocookie.com/embed/izSnNPynvps"
+              title="Short prompts, effort levels and pass/fail checks for Claude" loading="lazy" allowfullscreen
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+    </div>
+  </div>
+  <a class="backlink" href="../index.html">&larr; All notes</a>
+</div>
+</body></html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A seven-step Claude Code setup for non-engineers</title>
+<link rel="stylesheet" href="../style.css?v=e65fb5e2">
+</head>
+<body>
+<div class="wrap reading">
+  <header class="top">
+    <h1><a href="../index.html">YouTube Digest</a></h1>
+    <span class="stamp">Ai podcasts</span>
+  </header>
+  <article class="note">
+    <h1 class="title">A seven-step Claude Code setup for non-engineers</h1>
+    <p class="meta">2026-09-28 <span class="sep">/</span> <a href="https://www.youtube.com/watch?v=g6tmqwTULk8" target="_blank" rel="noopener">Watch</a></p>
+    <h3>Use</h3>
+<ol>
+<li><strong>Give every automation an explicit recap and a pre-check</strong> — end each scheduled run with a message that counts what it did ("analyzed 41 of 41 emails, drafted 2"), not "done". Before it starts work, test every connection it needs so it fails in the first second, not after 20 minutes. Worth retrofitting onto the weekly digest and consolidation jobs.</li>
+<li><strong>Build skills only from a task you just did by hand</strong> — finish the task with Claude first, then say "based on this conversation, build me a skill". After each later run, say "enhance the skill I used". This way you only build skills for work you actually repeat.</li>
+<li><strong>Set connector tool access to on-demand</strong> — connectors then load only when needed, which saves tokens. The menu labels differ from what he says (see Reality check).</li>
+</ol>
+<h3>Bottom line</h3>
+<p><strong>Pick one durable base (Claude Code on a single main folder, plus your context files and skills) and grow it slowly, because the real risk is distraction, not missing tools.</strong> Automations should be thin wrappers around skills you already have. Building your own tool comes last, after you have ruled out simpler fixes.</p>
+<h3>Key ideas</h3>
+<ul>
+<li><strong>Skip Projects and Cowork; use Claude Code in the desktop app</strong> — he suggests thinking of it as "expert mode". Use one main folder (his "internal OS") for about 90% of your work, run `/init` to create CLAUDE.md, and have Claude interview you to write an "about this project" file.<span class="ts">0:30</span></li>
+<li><strong>Build a small knowledge base inside that folder</strong> — a `raw/` folder holds the original sources and a `wiki/` folder works as a table of contents, so Claude reads only the part it needs.<span class="ts">2:01</span></li>
+<li><strong>Routines should be one or two sentences that call a skill</strong> — he calls this "skill-driven automation". If the routine text is longer than that, the logic belongs in a skill. Local routines are enough for almost every task.<span class="ts">13:53</span></li>
+<li><strong>Before building anything, ask five questions in order</strong> — what would I do without AI? Am I just using my current tools badly? Does the tool already exist? Can a small add-on improve a tool I already use? Only then build a minimal version (MVP). He warns against the "AI hammer" habit of rebuilding cheap software you already pay for.<span class="ts">16:58</span></li>
+<li><strong>Add three features to skills where they fit</strong> — AskUserQuestion shows questions as a clean form, arguments change the output (e.g. `/monthly-report pdf`), and sub-agents run data pulls in parallel at extra token cost.<span class="ts">11:19</span></li>
+<li><strong>Keep two maintenance skills</strong> — `/add-new-resource` files new material into raw/wiki, and `/improve-system` audits your setup. Without them, a system decays and you drift back to the browser chat.<span class="ts">12:51</span></li>
+<li><strong>Use artifacts as shareable micro-tools</strong> — examples: an email draft teammates edit in place with a "copy my changes" button, or a cocktail-recipe page bartenders open from a link with no login. Edit the files by hand in Obsidian pointed at the same folder.<span class="ts">3:35</span></li>
+<li><strong>Make everything congruent</strong> — choose projects that build on each other instead of starting fresh each time. This is his "life-changing" closing advice, framed with a Buffett quote.<span class="ts">19:32</span></li>
+</ul>
+<h3>Reality check</h3>
+<ul>
+<li class="v"><span class="verdict v-mid">Mixed</span><span class="v-body">"Switch connectors to 'load when needed' to save tokens" — The setting is real. The official Tool access modes are Auto (the default), On demand and Always available, and Auto already loads connectors as needed. Users have reported bugs with on-demand loading ([help center](<a href="https://support.claude.com/en/articles/13730515" target="_blank" rel="noopener">https://support.claude.com/en/articles/13730515</a>), [GitHub #62175](<a href="https://github.com/anthropics/claude-code/issues/62175" target="_blank" rel="noopener">https://github.com/anthropics/claude-code/issues/62175</a>)).</span></li>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">"Local routines run on your machine" — The docs confirm it, but they run only while the app is open and the computer is awake. Cloud tasks keep running when the computer is off ([docs](<a href="https://code.claude.com/docs/en/desktop-scheduled-tasks" target="_blank" rel="noopener">https://code.claude.com/docs/en/desktop-scheduled-tasks</a>)).</span></li>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">Skill arguments — Skills receive `$ARGUMENTS`, and `argument-hint` shows the expected input in the slash menu ([docs](<a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">https://code.claude.com/docs/en/skills</a>)).</span></li>
+<li class="v"><span class="verdict v-mid">Mixed</span><span class="v-body">"Opus 5 is trained to push back when it disagrees" — I found no Anthropic statement saying this. One third-party study found Opus 5 offers opinions more often when the user's plan differs from its own, but other users report it still gives in under pushback.</span></li>
+<li class="v"><span class="verdict v-mid">Mixed</span><span class="v-body">Buffett: "My life has been a product of compound interest…" — Widely repeated, but I found no primary source. The earliest dated appearance I found is a 2025 social-media post, so the attribution is unverified.</span></li>
+<li><strong>Obvious sales motive</strong> — The middle section (5:40–7:13) is an ad paid for by Anthropic. He also promotes Grain and his own buildpartner.ai plugin. "99% of people haven't set this up" and "ahead of 99% of people" are rhetoric, not data.</li>
+</ul>
+  </article>
+  
+  <div class="watch">
+    <p class="label">Watch</p>
+    <div class="embed">
+      <iframe src="https://www.youtube-nocookie.com/embed/g6tmqwTULk8"
+              title="A seven-step Claude Code setup for non-engineers" loading="lazy" allowfullscreen
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+    </div>
+  </div>
+  <a class="backlink" href="../index.html">&larr; All notes</a>
+</div>
+</body></html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pruning instructions and running Claude on goals</title>
+<link rel="stylesheet" href="../style.css?v=e65fb5e2">
+</head>
+<body>
+<div class="wrap reading">
+  <header class="top">
+    <h1><a href="../index.html">YouTube Digest</a></h1>
+    <span class="stamp">Ai podcasts</span>
+  </header>
+  <article class="note">
+    <h1 class="title">Pruning instructions and running Claude on goals</h1>
+    <p class="meta">2026-09-28 <span class="sep">/</span> <a href="https://www.youtube.com/watch?v=tRmLQZJYQdA" target="_blank" rel="noopener">Watch</a></p>
+    <h3>Use</h3>
+<ol>
+<li><strong>Run an ablation test on your setup</strong> — switch off your CLAUDE.md behavior rules and skills for a day of normal work, keep only context, goals and a definition of done, then add back a line only when the model keeps tripping on the same thing. This follows from Boris Cherny's "subtract, don't add" advice.</li>
+<li><strong>Write the finish line, not the steps</strong> — for one recurring task, state the output and what "done" means, then hand it to `/goal` (runs until a checker confirms the condition) or `/loop` (repeats on an interval). Automate one task a week, not ten at once.</li>
+<li><strong>Give Claude one "impossible" task a week</strong> — something you'd never delegate. If it fails you lose about 10 minutes. The point is to find abilities you didn't know it had.</li>
+</ol>
+<h3>Bottom line</h3>
+<p><strong>Newer Claude models work better with less instruction: give them context, a goal and a definition of done, then let them check their own work.</strong> Most old prompt rules were patches for weaknesses the current models no longer have.</p>
+<h3>Key ideas</h3>
+<ul>
+<li><strong>Over-specifying is the most common mistake</strong> — step-by-step instructions cap the model at your method. Describe the result you want and how to tell it succeeded.<span class="ts">4:05</span></li>
+<li><strong>Anthropic rebuilds Claude Code's system prompt from zero for each new model</strong> — they delete it and restore it line by line ("ablation"), because most lines corrected problems the new model doesn't have.<span class="ts">1:00</span></li>
+<li><strong>Keep who you are, drop how to behave</strong> — business context and goals stay useful. "Think this way, respond this way" lines mostly don't.<span class="ts">2:33</span></li>
+<li><strong>Automatic verification is what made the Bun rewrite possible, not clever prompting</strong> — Bun, the JavaScript runtime Claude Code runs on, was ported from Zig to Rust by one engineer steering about 64 Claude agents.<span class="ts">5:36</span></li>
+<li><strong>Loops replace you as the reviewer</strong> — Claude tries, checks against your definition of done, fixes and only returns when it passes. Before, you sat in the middle of every cycle.<span class="ts">12:18</span></li>
+<li><strong>Unattended agents are now claimed safe enough</strong> — the speaker credits better models plus Anthropic's prompt injection classifiers (filters that catch hidden malicious instructions in content the agent reads).<span class="ts">13:20</span></li>
+<li><strong>Map each workflow as a graph before automating it</strong> — list every step, why it exists, and who does it (which AI with which skill, or a human checkpoint). His "land a client" map had 20 steps, and 17 or 18 could go to AI.<span class="ts">15:59</span></li>
+</ul>
+<h3>Reality check</h3>
+<ul>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">Bun rewrite: 535k lines, 11 days, one engineer, about 64 agents, in production — Bun's own blog confirms all of it, and Claude Code 2.1.181+ runs on it. The "a team would need a year" line is the author's estimate (3 engineers). Critics, including Zig's creator, note semantic regressions slipped through.</span></li>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">Cherny advises deleting CLAUDE.md, skills and hooks every ~6 months and rebuilding — widely reported from a YC interview. Only secondary write-ups were found, not the original video.</span></li>
+<li class="v"><span class="verdict v-mid">Mixed</span><span class="v-body">"Can't demonstrate prompt injection anymore" — reported as "near zero" on unseen attacks. Anthropic's own docs say no agent is immune and even 1% success is real risk. Don't run unattended agents on untrusted input without limits.</span></li>
+<li class="v"><span class="verdict v-mid">Mixed</span><span class="v-body">Dario says most of Claude's code is written by Claude — Anthropic cites 70–90% company-wide and ~90% for Claude Code. Redwood Research estimates closer to 50% on average, depending on what counts.</span></li>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">`/goal` and `/loop` are real Claude Code commands — official docs confirm both. Unattended runs need auto mode.</span></li>
+<li><strong>Unconfirmed</strong> — Claude was found by accident to draw portraits with OpenCV — one search found no source. Treat it as an anecdote.</li>
+<li>Unchecked: "engineer productivity up hundreds of percent every month." Also note the funnel: every lesson points to his free community and his other videos.</li>
+</ul>
+  </article>
+  
+  <div class="watch">
+    <p class="label">Watch</p>
+    <div class="embed">
+      <iframe src="https://www.youtube-nocookie.com/embed/tRmLQZJYQdA"
+              title="Pruning instructions and running Claude on goals" loading="lazy" allowfullscreen
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+    </div>
+  </div>
+  <a class="backlink" href="../index.html">&larr; All notes</a>
+</div>
+</body></html>

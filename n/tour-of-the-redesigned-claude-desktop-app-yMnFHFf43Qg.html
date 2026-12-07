@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tour of the redesigned Claude desktop app</title>
+<link rel="stylesheet" href="../style.css?v=e65fb5e2">
+</head>
+<body>
+<div class="wrap reading">
+  <header class="top">
+    <h1><a href="../index.html">YouTube Digest</a></h1>
+    <span class="stamp">Ai podcasts</span>
+  </header>
+  <article class="note">
+    <h1 class="title">Tour of the redesigned Claude desktop app</h1>
+    <p class="meta">2026-12-07 <span class="sep">/</span> <a href="https://www.youtube.com/watch?v=yMnFHFf43Qg" target="_blank" rel="noopener">Watch</a></p>
+    <h3>Use</h3>
+<ol>
+<li><strong>Audit what every chat preloads</strong> — open the session rail's context card, then run `/skill-doctor`. Memory files, skills and MCP connectors load on every new chat and eat limits from the first prompt. Turn off skills you never use.</li>
+<li><strong>Pin one master session</strong> — tell it it's the master. Then ask "which decisions are my other chats waiting on?" and let it file chats into sidebar sections. It sees only the 20 most recently active local sessions unless you ask it to look further back.</li>
+<li><strong>Try `/advisor`</strong> — run Sonnet day to day and set Opus or Fable as the advisor. The stronger model only steps in on hard decisions, which saves the expensive limits.</li>
+</ol>
+<h3>Bottom line</h3>
+<p><strong>The desktop app's Code tab is now a control panel for many parallel Claude sessions, plus built-in docs, slides, design and dashboards.</strong> The real gains are seeing what fills your context and running one session that manages the others.</p>
+<h3>Key ideas</h3>
+<ul>
+<li><strong>Nested sessions are child chats you can talk to; subagents are one-way jobs</strong> — each child is a real sidebar chat that reports back to its parent, and you can step into it to steer. Ask Claude to "start nested sessions" for parallel tasks (for example sales page, emails, ads).<span class="ts">3:37</span></li>
+<li><strong>Local nested sessions vs. cloud Projects</strong> — nested sessions use your machine's skills and files but stop when the computer sleeps. Claude Code Projects run in Anthropic's cloud and keep going after you close the laptop. They also have shared project memory and a status overview. Your files go to Anthropic's servers, and Projects is a Pro/Max beta.<span class="ts">6:12</span></li>
+<li><strong>Side chats ask about a running task without interrupting it</strong> — open one with `/btw` or the ⋯ menu. It can read the whole main session and costs the main thread no tokens.<span class="ts">8:46</span></li>
+<li><strong>Artifacts now cover docs, slides, design, live dashboards and Claude Motion</strong> — you can comment on them and share them as live links. Dashboards pull live data from connected apps. Claude Motion makes animations with code, not a video model, so there is no per-generation cost. On Pro/Max, Motion is the only one missing.<span class="ts">10:19</span></li>
+<li><strong>AI-powered artifacts put Claude inside a shared artifact</strong> — turn it on under Settings, then Capabilities. Then add a chat box to a team dashboard so people who don't use Claude Code can ask it questions.<span class="ts">11:54</span></li>
+<li><strong>Mods are add-ons you describe to Claude, and they change the app</strong> — his "ribbon" mod shows how much weekly usage is left and whether the prompt cache is warm or cold. A cold cache means the next message rereads the whole conversation at full price.<span class="ts">14:30</span></li>
+<li><strong>Settings and shortcuts worth setting</strong> — connect new sessions to Remote Control by default, and keep the computer awake while Claude works [2:03]. Alt/Option-click opens split view [9:17]. Ctrl+Alt+Space opens Claude from anywhere. Esc twice rewinds. Ctrl+D starts voice input. Cmd+/ lists every shortcut.<span class="ts">15:32</span></li>
+</ul>
+<h3>Reality check</h3>
+<ul>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">claude.ai/design closes December 14, Claude Design moves into Claude as an artifact — Anthropic changelog (Dec 1, 2026). Download anything you can't move as a ZIP before then.</span></li>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">Claude Code Projects is a cloud-run beta for Pro/Max with a waitlist and shared memory — it launched September 17, 2026. Third-party reports say the waitlist was cleared October 9, which Anthropic hasn't confirmed.</span></li>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">`/advisor` lets a cheaper model consult Opus or Fable on hard calls — this is in Anthropic's Claude Code docs. Anthropic's own tests found Sonnet plus an Opus advisor scored higher and cost less per task.</span></li>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">mods are built by describing them to Claude — this is in Anthropic's mods docs. He leaves out one point: mods run with your machine's permissions and aren't sandboxed, so only install third-party mods like his "ribbon" from authors you trust.</span></li>
+<li class="v"><span class="verdict v-mid">Mixed</span><span class="v-body">"the prompt cache goes cold after an hour" — the API default is 5 minutes, and 1 hour costs extra. How long Claude Code's own cache lasts is reported only by community posts, so it may be shorter than he implies.</span></li>
+<li class="v"><span class="verdict v-mid">Mixed</span><span class="v-body">`/skill-doctor` shows each skill's context cost and how often you use it — only a third-party reference site confirms it. I didn't find it in Anthropic's docs.</span></li>
+<li class="v"><span class="verdict v-mid">Mixed</span><span class="v-body">a master session "sees your other sessions" — only local, SSH and WSL Code-tab sessions. It can't see cloud sessions or sessions started in the terminal or VS Code.</span></li>
+<li class="v"><span class="verdict v-mid">Mixed</span><span class="v-body">"Claude 2.0" — this means the desktop app redesign, not a new model. The engineer attribution is unchecked.</span></li>
+<li><strong>Sales motive</strong> — includes an ad for the Robo Nuggets paid community, plus a PDF lead magnet.</li>
+</ul>
+  </article>
+  
+  <div class="watch">
+    <p class="label">Watch</p>
+    <div class="embed">
+      <iframe src="https://www.youtube-nocookie.com/embed/yMnFHFf43Qg"
+              title="Tour of the redesigned Claude desktop app" loading="lazy" allowfullscreen
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+    </div>
+  </div>
+  <a class="backlink" href="../index.html">&larr; All notes</a>
+</div>
+</body></html>

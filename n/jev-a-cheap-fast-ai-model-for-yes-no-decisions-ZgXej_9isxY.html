@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Jev: a cheap, fast AI model for yes/no decisions</title>
+<link rel="stylesheet" href="../style.css?v=e65fb5e2">
+</head>
+<body>
+<div class="wrap reading">
+  <header class="top">
+    <h1><a href="../index.html">YouTube Digest</a></h1>
+    <span class="stamp">A buisness</span>
+  </header>
+  <article class="note">
+    <h1 class="title">Jev: a cheap, fast AI model for yes/no decisions</h1>
+    <p class="meta">2026-09-28 <span class="sep">/</span> <a href="https://www.youtube.com/watch?v=ZgXej_9isxY" target="_blank" rel="noopener">Watch</a></p>
+    <h3>Use</h3>
+<ol>
+<li><strong>Find one fuzzy decision to hand to Jev.</strong> Pick a decision you now make by hand or with an expensive LLM call, like "is this client email urgent?" or "which category is this lead?". Run 20–50 real examples through the playground and see how often it gets them right. The video's own advice: start with one small decision.</li>
+<li><strong>Write scale levels as descriptions, not numbers.</strong> For any AI rating task, describe what each level means ("asks without frustration / dissatisfied / strongly angry") instead of "rate 1–10". This works for Claude prompts too.</li>
+<li><strong>Set your confidence cutoff from your own data.</strong> Below the cutoff, a human reviews the item. The 0.8 in the demo is arbitrary.</li>
+</ol>
+<h3>Bottom line</h3>
+<p><strong>Jev (from TypeSafe) only makes judgments. It returns probabilities as data, never text, which makes it far faster and cheaper than chat models for classifying and flagging at volume.</strong> Use a normal LLM when you need written output. Use plain code when the answer can be calculated exactly.</p>
+<h3>Key ideas</h3>
+<ul>
+<li><strong>Think of it as an "if statement" for conditions code can't express</strong> — for example, "does this customer sound frustrated?" when they never use the word.<span class="ts">0:32</span></li>
+<li><strong>It's fast because it doesn't write an answer word by word</strong> — it scores all possible answers at once. The vendor demo: 114 ms vs 8.6 s for a GPT model, at about 1/170th of the cost.<span class="ts">3:40</span></li>
+<li><strong>Price: about $0.042 per million input tokens, and output is free</strong> — roughly 47,000 short messages checked for $1.<span class="ts">4:45</span></li>
+<li><strong>Three question types:</strong> - <strong>Yes/no:</strong> the probability of yes, from 0 to 1. A low number means a confident no, not uncertainty. - <strong>Choice:</strong> one option from a list you write. Always include an "other" option. - <strong>Score:</strong> a weighted position on levels you describe, so 1.5 means it's split between levels 1 and 2.<span class="ts">6:52</span></li>
+<li><strong>One request can ask several questions about the same input</strong> — each question is judged on its own and can't see the other answers, so every question must make sense by itself.<span class="ts">9:27</span></li>
+<li><strong>Confidence doesn't mean correct</strong> — choice and score return a confidence value. You decide whether to act on the answer or send it to a person.<span class="ts">10:29</span></li>
+<li><strong>Name: Kahneman's "System 1"</strong> (fast, intuitive thinking) <strong>plus Jevons paradox</strong> — the bet is that much cheaper decisions will lead people to use AI decisions in far more places.<span class="ts">1:33</span></li>
+</ul>
+<h3>Reality check</h3>
+<ul>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body"><strong>Pricing of $0.042 per million input tokens, output free</strong> — confirmed by several independent price listings and pricing write-ups. The "free until 23 September" offer has already expired.</span></li>
+<li class="v"><span class="verdict v-mid">Mixed</span><span class="v-body"><strong>"Much faster and cheaper than GPT"</strong> — The 70–500 ms latency and the big speed-ups are TypeSafe's own numbers. Independent users report a median speed-up of about 7x, not the 193x on TypeSafe's homepage. The single 8.6 s vs 114 ms example is the best case.</span></li>
+<li class="v"><span class="verdict v-mid">Mixed</span><span class="v-body"><strong>Accuracy, which the video never addresses</strong> — small independent tests put Jev level with mid-priced LLMs: tied with Haiku and DeepSeek on 50 bank-message classifications. One table has it behind GPT and Claude's top models (72.5% vs 79–84%). Its strength is well-calibrated probabilities, not raw accuracy.</span></li>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body"><strong>Jevons paradox (better steam engines raised coal use)</strong> — this is Jevons's argument in *The Coal Question* (1865). Economists still debate how big this rebound effect is in general.</span></li>
+</ul>
+  </article>
+  
+  <div class="watch">
+    <p class="label">Watch</p>
+    <div class="embed">
+      <iframe src="https://www.youtube-nocookie.com/embed/ZgXej_9isxY"
+              title="Jev: a cheap, fast AI model for yes/no decisions" loading="lazy" allowfullscreen
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+    </div>
+  </div>
+  <a class="backlink" href="../index.html">&larr; All notes</a>
+</div>
+</body></html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hardware routes to run DeepSeek V4.1 Flash locally</title>
+<link rel="stylesheet" href="../style.css?v=e65fb5e2">
+</head>
+<body>
+<div class="wrap reading">
+  <header class="top">
+    <h1><a href="../index.html">YouTube Digest</a></h1>
+    <span class="stamp">Ai podcasts</span>
+  </header>
+  <article class="note">
+    <h1 class="title">Hardware routes to run DeepSeek V4.1 Flash locally</h1>
+    <p class="meta">2026-12-07 <span class="sep">/</span> <a href="https://www.youtube.com/watch?v=JPHT9AvoPSA" target="_blank" rel="noopener">Watch</a></p>
+    <h3>Use</h3>
+<ol>
+<li><strong>Default to the API unless data must stay local.</strong> At $0.60 per million output tokens (off-peak), a $9,499 Mac takes about 6–14 years of nonstop use to break even. A local box only makes sense for strict privacy or for agents running all day for a team.</li>
+<li><strong>If you buy, choose the quality level first, then the box.</strong> Decide whether 3-bit is good enough for your work. Then pick the cheapest machine that reaches it and still gets software updates.</li>
+<li><strong>On a 256 GB Mac, raise the GPU memory limit at startup.</strong> macOS gives the GPU only about 192 GB by default, which caps you at 2-bit. One terminal command raises it to 248 GB so the 3-bit build fits. It resets on reboot, so put it in a startup script.</li>
+</ol>
+<h3>Bottom line</h3>
+<p><strong>Memory size decides only what fits. Bits per weight (how precisely each number in the model is stored) decide how good the model actually is.</strong> 256 GB gets you 3-bit DeepSeek. The real price difference between routes is the cost of the fourth bit, from $798 to $64,000.</p>
+<h3>Key ideas</h3>
+<ul>
+<li><strong>Each lost bit makes the model disagree with the original more often.</strong> Next-token agreement with the original: 4-bit 98.5% (one miss per ~67 tokens), 3-bit 95.1% (per ~20), 2-bit 91.2% (per ~11).<span class="ts">3:39</span></li>
+<li><strong>256 GB is the 3-bit tier.</strong> 2-bit needs about 165–200 GB, 3-bit 234–262 GB, and 4-bit about 298 GB. No 256 GB box fits 4-bit.<span class="ts">5:14</span></li>
+<li><strong>The model's lookup table (Engram) can stay on the SSD.</strong> It holds about 196B parameters, and the model reads only a few rows per token. Newer engines leave it on disk, so a 2-bit core needs just 152 GB.<span class="ts">2:37</span></li>
+<li><strong>The underrated route: one old GPU plus cheap DDR4 server RAM.</strong> DeepSeek uses only ~16B parameters per token. A single RTX 3090 holds the parts used on every token, and 256 GB of DDR4 holds the rest. That runs at 26 tok/s for about $6,000, and 4-bit costs two more $399 RAM sticks.<span class="ts">13:07</span></li>
+<li><strong>DDR4 server RAM costs about a fifth of DDR5 per GB.</strong> It is about $6/GB against $29/GB, because the AI build-out has drained DDR5 supply.<span class="ts">14:40</span></li>
+<li><strong>The software engine matters more than the hardware.</strong> On near-identical Macs, one engine reads prompts about 5× faster than the common MLX setup.<span class="ts">7:21</span></li>
+<li><strong>Long prompts have a one-time cost.</strong> A million-token prompt takes 10–29 minutes to read the first time, depending on the box. Later turns reuse the cache, so the wait comes at session start.<span class="ts">20:28</span></li>
+<li><strong>Fixed-slot builds can't be upgraded to 4-bit.</strong> Eight new GPUs, or cheap old V100/MI50 server cards, fill every slot. Getting the fourth bit means replacing all the cards. The old cards are also losing software support.<span class="ts">18:21</span></li>
+</ul>
+<h3>Reality check</h3>
+<ul>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">512 GB M5 Ultra Mac Studio at $22,299, ordered from Oct 28 — MacRumors and Macworld confirm. The 512 GB model costs $11,500 more than the 256 GB one, so the 256 GB price is $10,799. Two 256 GB Macs at $10,799 equal the video's $21,598. The $9,499 price for the 64-core 256 GB model was not confirmed.</span></li>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">DeepSeek V4.1 Flash has a 552B core plus a 196B Engram table — NVIDIA NeMo docs and the vLLM recipe agree. vLLM puts the table at ~183 GiB in FP8.</span></li>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">DGX Spark went from $3,999 at launch to $6,950 — Nvidia raised it to $4,699 in Feb 2026, then to $6,950. Nvidia cited memory shortages.</span></li>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">CUDA 13 and recent vLLM releases dropped the V100 — confirmed by NVIDIA forums and vLLM discussions. Older CUDA 12 builds still work.</span></li>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">DeepSeek API at $0.60 per million output tokens off-peak — several pricing write-ups agree, with peak at double. The break-even math leaves out that reasoning tokens bill as output. It also leaves out that DeepSeek has raised some V4 prices more than 10×, so the API's cost edge can move.</span></li>
+<li class="v"><span class="verdict v-mid">Mixed</span><span class="v-body">DDR4 is about 5× cheaper per GB than DDR5 — direction confirmed: DDR5 server RAM rose much faster. The exact ratio varies by source, and the main source is a seller of refurbished DDR4.</span></li>
+<li class="v"><span class="verdict v-mid">Mixed</span><span class="v-body">"the DDR4 route is the best value" — the 4-bit DDR4 build has never been benchmarked, as the speaker admits. Many speed figures come from single owners on forums.</span></li>
+<li>Unchecked (search limit reached): the macOS default of ~75% GPU memory, the token-agreement percentages, and the 3090 + DDR4 build's figures.</li>
+</ul>
+  </article>
+  
+  <div class="watch">
+    <p class="label">Watch</p>
+    <div class="embed">
+      <iframe src="https://www.youtube-nocookie.com/embed/JPHT9AvoPSA"
+              title="Hardware routes to run DeepSeek V4.1 Flash locally" loading="lazy" allowfullscreen
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+    </div>
+  </div>
+  <a class="backlink" href="../index.html">&larr; All notes</a>
+</div>
+</body></html>

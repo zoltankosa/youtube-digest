@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Six prompt habits for faster Claude Code builds</title>
+<link rel="stylesheet" href="../style.css?v=e65fb5e2">
+</head>
+<body>
+<div class="wrap reading">
+  <header class="top">
+    <h1><a href="../index.html">YouTube Digest</a></h1>
+    <span class="stamp">Ai podcasts</span>
+  </header>
+  <article class="note">
+    <h1 class="title">Six prompt habits for faster Claude Code builds</h1>
+    <p class="meta">2026-12-07 <span class="sep">/</span> <a href="https://www.youtube.com/watch?v=TP73qyFWDcY" target="_blank" rel="noopener">Watch</a></p>
+    <h3>Use</h3>
+<ol>
+<li><strong>Start the next real build with "interview me"</strong> — ask Claude to question you on the core problem, who it is and isn't for, and each key decision, then summarize the answers as an implementation spec. Answer by voice, at length, not yes/no.</li>
+<li><strong>Add a verify-first line plus human sign-off zones to CLAUDE.md</strong> — tell Claude to state how it will check the work before starting. List the high-cost areas (payments, live publishing) that need your approval. Then ask "what tools could I give you to verify this?"</li>
+<li><strong>Turn the next repeated chat into a skill, with a gotchas section</strong> — say "based on this conversation, build me a skill". After each use, add the corrections you had to make.</li>
+</ol>
+<h3>Bottom line</h3>
+<p><strong>Most bad Claude output comes from vague specs and no feedback loop, not weak models.</strong> Spec it, then let Claude check its own work, then package what works. Automate only tasks that need no taste and where 80% quality is fine.</p>
+<h3>Key ideas</h3>
+<ul>
+<li><strong>Unstated decisions multiply into wrong guesses</strong> — 3 steps with 5 options each gives 125 possible builds. A spec pins each one. Ask Claude to "show me the key decisions you'd make" at each step so you can override them before it builds.<span class="ts">3:37</span></li>
+<li><strong>Verification needs both a rule and a tool</strong> — the rule says what to check. The tool (a browser, an MCP connector, a brand-voice skill) lets Claude see its own output and fix it.<span class="ts">7:46</span></li>
+<li><strong>Human validation zones go where an error costs most</strong> — let low-risk parts (the website) move fast and break. Require your sign-off, or remove permissions, on high-risk parts (payments).<span class="ts">9:20</span></li>
+<li><strong>Build skills from work you just did, never in the abstract</strong> — skills planned in advance rarely get used. A finished conversation proves the use case. Ask "should I turn this into a skill?" instead of "what skill should I build?"<span class="ts">11:22</span></li>
+<li><strong>Run two tests before automating anything</strong> — first, the taste test: if judging the output needs taste, keep a human in the loop. Second, would 80% quality be acceptable? Each automation that breaks adds upkeep, so default to helping a human, not replacing one.<span class="ts">12:55</span></li>
+<li><strong>Ask for subagents explicitly when the tasks are independent</strong> — subagents are helpers with their own context. Separate subagents give independent views, while asking one chat five times makes the answers converge. They also make large jobs possible (10 agents checking 10,000+ domains). They are only as good as the brief you give them.<span class="ts">0:32</span></li>
+</ul>
+<h3>Reality check</h3>
+<ul>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">Boris Cherny (who created Claude Code) says verification improves results 2–3x — he called it his most important tip ([InfoQ](<a href="https://www.infoq.com/news/2026/01/claude-code-creator-workflow" target="_blank" rel="noopener">https://www.infoq.com/news/2026/01/claude-code-creator-workflow</a>)). The number is his own estimate, not a benchmark.</span></li>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">An Anthropic article recommends a gotchas section in skills — it calls gotchas "the highest-signal content" in a skill ([Claude blog](<a href="https://claude.com/blog/lessons-from-building-claude-code-how-we-use-skills" target="_blank" rel="noopener">https://claude.com/blog/lessons-from-building-claude-code-how-we-use-skills</a>)).</span></li>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">Karpathy favors detailed specs worked out with the agent over plan mode — this matches his "From Vibe Coding to Agentic Engineering" talk ([MindStudio](<a href="https://www.mindstudio.ai/blog/karpathy-spec-driven-ai-coding-method" target="_blank" rel="noopener">https://www.mindstudio.ai/blog/karpathy-spec-driven-ai-coding-method</a>)). The exact clip wasn't found in text.</span></li>
+<li class="v"><span class="verdict v-mid">Mixed</span><span class="v-body">"Boris swears by launching subagents" — what Cherny actually describes is about five separate sessions, each in its own git checkout, plus 5–10 on the web ([InfoQ](<a href="https://www.infoq.com/news/2026/01/claude-code-creator-workflow" target="_blank" rel="noopener">https://www.infoq.com/news/2026/01/claude-code-creator-workflow</a>)). That is parallel sessions, not subagents inside one chat.</span></li>
+<li class="v"><span class="verdict v-mid">Mixed</span><span class="v-body">"CLAUDE.md is inserted at the start of every prompt" — it loads once, at the start of a session ([Claude Code docs](<a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">https://code.claude.com/docs/en/memory</a>)). Edits made mid-session don't apply until /compact or the next session.</span></li>
+<li><strong>Unchecked, speculative</strong> — the claim that Claude underuses subagents "for business reasons" — no evidence is offered.</li>
+<li><strong>Context</strong> — the video promotes an email course and a giveaway. The "10x" in the title is hype. The advice itself is standard, sound practice.</li>
+</ul>
+  </article>
+  
+  <div class="watch">
+    <p class="label">Watch</p>
+    <div class="embed">
+      <iframe src="https://www.youtube-nocookie.com/embed/TP73qyFWDcY"
+              title="Six prompt habits for faster Claude Code builds" loading="lazy" allowfullscreen
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+    </div>
+  </div>
+  <a class="backlink" href="../index.html">&larr; All notes</a>
+</div>
+</body></html>

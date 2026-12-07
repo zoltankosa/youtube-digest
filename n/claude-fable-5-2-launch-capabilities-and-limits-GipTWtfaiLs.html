@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Claude Fable 5.2 launch: capabilities and limits</title>
+<link rel="stylesheet" href="../style.css?v=e65fb5e2">
+</head>
+<body>
+<div class="wrap reading">
+  <header class="top">
+    <h1><a href="../index.html">YouTube Digest</a></h1>
+    <span class="stamp">Ai podcasts</span>
+  </header>
+  <article class="note">
+    <h1 class="title">Claude Fable 5.2 launch: capabilities and limits</h1>
+    <p class="meta">2026-12-07 <span class="sep">/</span> <a href="https://www.youtube.com/watch?v=GipTWtfaiLs" target="_blank" rel="noopener">Watch</a></p>
+    <h3>Use</h3>
+<ol>
+<li><strong>Keep Opus 5.5 as the default and escalate to Fable only for big jobs</strong> — Anthropic itself says this. Use Fable for long, multi-step builds or audits you can hand off and leave. Don't use it for everyday chat or edits.</li>
+<li><strong>Run one "overnight" test on your hardest real task</strong> — give it a clear spec, ask for an ETA, and walk away. Then check the result yourself. Testers say it often doesn't notice when its own work is weak, so you still need to review.</li>
+<li><strong>Try Fable as the planner over cheaper models</strong> — Anthropic ships it as an "orchestrator" (it plans and hands simple steps to Sonnet/Haiku) or as an "advisor" (smaller models consult it when stuck). That can keep costs down on agent workflows.</li>
+</ol>
+<h3>Bottom line</h3>
+<p><strong>Fable 5.2 is a model you hand a whole project to, not a chatbot, and its lead over Opus 5.5 grows the longer and harder the task.</strong> The video is a breathless roundup of launch claims, though. Most numbers come from Anthropic or partners chosen before launch, not independent tests.</p>
+<h3>Key ideas</h3>
+<ul>
+<li><strong>On long tasks the gap is large</strong> — with the same 1,000-agent setup, Opus 5.5 finished 26% of the Fermat proof formalization and then stalled. Fable finished all of it in 30 hours.<span class="ts">14:33</span></li>
+<li><strong>Fable and Mythos 5.2 are the same model with different safety locks</strong> — Fable restricts cybersecurity and biology help. Mythos loosens those limits for vetted organizations only.<span class="ts">1:02</span></li>
+<li><strong>It's cheaper and faster than Fable 5.1</strong> — $8 per million input tokens and $40 per million output (down from $10/$50). Output is up to 30% faster, with an optional 2.5x "fast mode". It refuses about 55% fewer requests.<span class="ts">1:33</span></li>
+<li><strong>Early testers describe it as a colleague you delegate to</strong> — it works for hours on its own and gives an ETA. It says "I don't know" instead of inventing an answer, and it caught its own wrong estimate (Cognition, Every, Shopify).<span class="ts">7:49</span></li>
+<li><strong>It's "jagged": very strong in some areas, weak in others</strong> — it scored lower than 5.1 on a legal benchmark and is weak at accounting judgment. Its agents once wrote an 87,500-word rule book (Ethan Mollick: "a bureaucracy").<span class="ts">5:13</span></li>
+<li><strong>Anthropic deliberately held back its ability to improve AI itself</strong> — on tasks like accelerator kernel optimization and LLM design, it performs at about Opus 5.5's level. Ordinary coding and general ML research weren't limited.<span class="ts">25:55</span></li>
+<li><strong>Anthropic has a stronger internal model it hasn't released</strong> — the system card lists an "internal model" that scores above Mythos 5.2.<span class="ts">26:58</span></li>
+</ul>
+<h3>Reality check</h3>
+<ul>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">Price, speed, 55% fewer refusals, the 1,000-agent operating system, and the 30-hour Fermat run with Opus 5.5 at 26% — all match Anthropic's launch post. The OS and Fermat runs are Anthropic's own demos, and no independent replication was found. One analysis notes the Fermat run stalled around hour 18 and was restarted.</span></li>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">Remote Labor Index at 41.3%, nearly double Opus 5.5's 21.25% — this is 99 of 240 real Upwork projects. It still means 59% failed, and the figure is self-reported in the system card.</span></li>
+<li class="v"><span class="verdict v-mid">Mixed</span><span class="v-body">"97.7% on ARC-AGI-3, a new high score" — 97.7% needs a custom setup ("provider harness"). With the standard setup it scored about 79–81%. GPT-6.2 Astra reportedly hit 100% with its own custom setup, so 97.7% isn't the top score there.</span></li>
+<li class="v"><span class="verdict v-mid">Mixed</span><span class="v-body">"Solved two open problems on black holes" — preprints exist (arXiv 2611.00174/00175). Coverage stresses the results are narrow, and one is a strong numerical result rather than a proof. They don't settle quantum gravity.</span></li>
+<li class="v"><span class="verdict v-mid">Mixed</span><span class="v-body">"METR found internal models speeding Anthropic's progress ~2x, so recursive self-improvement is near" — METR's estimate was about 2x with a range of 1.3–3x, and it called itself highly uncertain. Counting other labs' models too, it drops to about 1.4x. The Fable 5.2 system card puts AI-research speedup nominally below the 2x threshold Anthropic uses as a safety trigger.</span></li>
+<li class="v"><span class="verdict v-mid">Mixed</span><span class="v-body">"This is AGI" — this is opinion from enthusiasts. Even Mollick's "jagged AGI" verdict comes with the failures listed above.</span></li>
+</ul>
+  </article>
+  
+  <div class="watch">
+    <p class="label">Watch</p>
+    <div class="embed">
+      <iframe src="https://www.youtube-nocookie.com/embed/GipTWtfaiLs"
+              title="Claude Fable 5.2 launch: capabilities and limits" loading="lazy" allowfullscreen
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+    </div>
+  </div>
+  <a class="backlink" href="../index.html">&larr; All notes</a>
+</div>
+</body></html>

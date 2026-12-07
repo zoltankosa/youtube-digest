@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Jev: a fast, cheap AI that makes decisions</title>
+<link rel="stylesheet" href="../style.css?v=e65fb5e2">
+</head>
+<body>
+<div class="wrap reading">
+  <header class="top">
+    <h1><a href="../index.html">YouTube Digest</a></h1>
+    <span class="stamp">Ai podcasts</span>
+  </header>
+  <article class="note">
+    <h1 class="title">Jev: a fast, cheap AI that makes decisions</h1>
+    <p class="meta">2026-09-28 <span class="sep">/</span> <a href="https://www.youtube.com/watch?v=4mTLpuQpB80" target="_blank" rel="noopener">Watch</a></p>
+    <h3>Use</h3>
+<ol>
+<li><strong>Run Jev over your inbox or contact-form leads</strong> — give it each message plus fixed labels (category, priority, spam score, reply needed, good lead). The demo sorted 1,700 emails for 18 cents in total.</li>
+<li><strong>List the yes/no and pick-one decisions in your workflows</strong> — any step where you look at data and choose from a few options can go to Jev first. A person or a bigger AI model handles the unclear cases.</li>
+<li><strong>Try it on Vercel AI Gateway, not the waitlist</strong> — model ID `typesafe-ai/jev`. Test it on your own labeled examples before trusting it, because independent accuracy results are weaker than the launch claims.</li>
+</ol>
+<h3>Bottom line</h3>
+<p><strong>Jev is not a chatbot: it takes an input and a set of options you define, and returns a probability for each option in about 0.2 seconds, very cheaply.</strong> That makes it good for high-volume sorting and routing, and bad for anything that needs reasoning or outside knowledge.</p>
+<h3>Key ideas</h3>
+<ul>
+<li><strong>It returns a probability for each option, not one hard answer</strong> — e.g. 80% orange, 10% red, 10% blue. You choose the cutoff that turns a score into an action.<span class="ts">3:08</span></li>
+<li><strong>It never writes text and shows no reasoning</strong> — the output is typed data your code can use directly ("type-safe" means the number comes back as a number, not as text). The flip side: you can't see why it chose an answer.<span class="ts">8:53</span></li>
+<li><strong>Use confidence to route the work</strong> — high-confidence leads go to a person now, middling ones go to automation or an LLM, low ones are ignored. Think of it as a traffic cop sitting in front of an expensive queue.<span class="ts">19:22</span></li>
+<li><strong>Business pattern: put it at the front of any slow intake queue</strong> — instant quotes, matching a request to local service providers, routing support tickets to the right team.<span class="ts">20:53</span></li>
+<li><strong>It fails on tasks that need intelligence</strong> — a buy/hold/sell Bitcoin signal did badly. A frontier model did a bit better because it looked up news.<span class="ts">22:56</span></li>
+<li><strong>It can drive multi-step tools too</strong> — a clip finder scored 17 moments of a video in about 3 seconds. A browser agent booked a Zurich to London flight search in 7.1 seconds.<span class="ts">23:59</span></li>
+</ul>
+<h3>Reality check</h3>
+<ul>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">"Made by the guy whose research built ChatGPT" — Diogo Almeida, TypeSafe AI's CEO, co-authored the InstructGPT paper and is listed as a ChatGPT contributor. "Co-inventor" is the company's own framing.</span></li>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">1,700 emails, 4.2M input tokens, 18 cents — this matches listed pricing (~$0.042 per million input tokens, output free). The speaker misspoke: 18 cents is the total, not per email.</span></li>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">~200 ms per call — independent tests measure roughly 100–340 ms, several times faster than Claude Haiku.</span></li>
+<li class="v"><span class="verdict v-mid">Mixed</span><span class="v-body">"I guarantee you will have good results" — TypeSafe reports accuracy roughly level with mid-tier LLMs, but only on its own internal datasets. Independent tests put it behind frontier models, and last of twelve on LegalBench. TypeSafe publishes no data on whether its probabilities can be trusted at face value.</span></li>
+<li class="v"><span class="verdict v-mid">Mixed</span><span class="v-body">7.1-second browser agent — this is a real Browser Use demo, but it rests on a few runs of one task. There is no broad test of how reliably it completes tasks.</span></li>
+<li class="v"><span class="verdict v-mid">Mixed</span><span class="v-body">the host has a sales angle — the whole video is a launch hype piece ("Happy Jev Day"), and the guest's team gets early access. The cost and speed claims hold up. The "endless possibilities" framing doesn't.</span></li>
+</ul>
+  </article>
+  
+  <div class="watch">
+    <p class="label">Watch</p>
+    <div class="embed">
+      <iframe src="https://www.youtube-nocookie.com/embed/4mTLpuQpB80"
+              title="Jev: a fast, cheap AI that makes decisions" loading="lazy" allowfullscreen
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+    </div>
+  </div>
+  <a class="backlink" href="../index.html">&larr; All notes</a>
+</div>
+</body></html>

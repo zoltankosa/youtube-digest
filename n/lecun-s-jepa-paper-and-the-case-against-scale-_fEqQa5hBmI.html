@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>LeCun&#x27;s JEPA paper and the case against scale</title>
+<link rel="stylesheet" href="../style.css?v=e65fb5e2">
+</head>
+<body>
+<div class="wrap reading">
+  <header class="top">
+    <h1><a href="../index.html">YouTube Digest</a></h1>
+    <span class="stamp">Ai podcasts</span>
+  </header>
+  <article class="note">
+    <h1 class="title">LeCun&#x27;s JEPA paper and the case against scale</h1>
+    <p class="meta">2026-12-07 <span class="sep">/</span> <a href="https://www.youtube.com/watch?v=_fEqQa5hBmI" target="_blank" rel="noopener">Watch</a></p>
+    <h3>Use</h3>
+<ol>
+<li><strong>Read "tiny model beats giant" headlines as one-metric claims</strong> — the 109M model won only on how well its text representations line up with image models. It is not a chatbot and was never tested on writing, code or knowledge.</li>
+<li><strong>Track four signals before changing any bet</strong> — independent reproduction, much larger JEPA runs from AMI Labs, use in real robots or products, and big labs quietly borrowing the idea. Until then, LLMs stay the working tool.</li>
+<li><strong>Try LeWorldModel if you want hands-on world models</strong> — about 15M parameters, trains in hours on one GPU, open code (`lucas-maes/le-wm`). It's a cheap way to see what "predict in summary space" means in practice.</li>
+</ol>
+<h3>Bottom line</h3>
+<p><strong>A new Balestriero–LeCun paper shows that *what* a model compares while learning can matter more than its size: with the right training pairs, a 109M model matched up with image models better than 72B language models.</strong> It strengthens LeCun's case that next-word prediction is an inefficient way to learn how the world works. It does not prove scale is over.</p>
+<h3>Key ideas</h3>
+<ul>
+<li><strong>Models trained on different data converge on the same "map of the world" when given good views</strong> — a good view is two observations of the same moment (a photo and its caption, two photos of one room). The paper proves that, under these conditions, text and image JEPAs learn the same representation, just rotated.<span class="ts">11:55</span></li>
+<li><strong>Next-word prediction is a "bad view"</strong> — a sentence's continuation says little about the actual state of the world. That explains why even huge LLMs line up weakly with vision models.<span class="ts">13:29</span></li>
+<li><strong>JEPA predicts in summary space, not raw detail</strong> — JEPA stands for Joint Embedding Predictive Architecture. It encodes both input and target, then predicts the summary, dropping what can't be predicted, such as which chairs in a room are empty. Collapse (giving every input the same summary) is blocked by regularizers like SIGReg and VICReg.<span class="ts">8:17</span></li>
+<li><strong>The win is narrow and unreplicated</strong> — one alignment measure, idealized math conditions, no independent reproduction yet.<span class="ts">15:33</span></li>
+<li><strong>One rotation joins separately trained encoders</strong> — that alone turned a text model plus an image model into an image captioner. If it scales, AI could be built from parts trained separately.<span class="ts">15:03</span></li>
+<li><strong>LLMs shine where language itself is the reasoning medium</strong> — math, code, law. They struggle in the continuous physical world, hence bar-exam AI but no house-cleaning robot.<span class="ts">6:43</span></li>
+<li><strong>It could still break at scale</strong> — the Bitter Lesson (methods that use more compute usually beat clever design) has favored LLMs. A separate study found world models brittle to color and background changes. LeCun expects industrial digital twins first and home robots much later.<span class="ts">27:03</span></li>
+</ul>
+<h3>Reality check</h3>
+<ul>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">The paper, its 109M-beats-72B result and 42x fewer samples — arXiv 2610.39302 (29 Oct 2026) states all three. The abstract doesn't define the alignment metric, and the separate zero-shot ImageNet test only compares against LLMs up to 8B (64% vs 56%). The exact scores the video quotes (0.184 vs 0.154) aren't in the abstract, so those figures are unchecked.</span></li>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">AMI Labs raised $1.03B in March 2026 from Bezos Expeditions, Nvidia, Samsung, Toyota and others — TechCrunch and Bloomberg confirm it. The round was co-led by five firms and valued the company at $3.5B before the new money.</span></li>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">LeWorldModel: ~15M parameters, one GPU, "up to" 48x faster planning — arXiv 2603.19312 confirms it. The 48x is a best case against DINO-WM; against PLDM, planning speed is about the same.</span></li>
+<li class="v"><span class="verdict v-mid">Mixed</span><span class="v-body">"A 4-year-old has seen as much data as the largest LLMs" — the arithmetic (~10^14 bytes) roughly works. Critics note that equal bytes don't mean equal information, since visual input is highly redundant. Children born blind also learn how the world works without that bandwidth.</span></li>
+<li class="v"><span class="verdict v-mid">Mixed</span><span class="v-body">"Proved the entire AI industry wrong" (the title) — the video itself walks this back. It's one single-metric result and has not been reproduced.</span></li>
+</ul>
+  </article>
+  
+  <div class="watch">
+    <p class="label">Watch</p>
+    <div class="embed">
+      <iframe src="https://www.youtube-nocookie.com/embed/_fEqQa5hBmI"
+              title="LeCun&#x27;s JEPA paper and the case against scale" loading="lazy" allowfullscreen
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+    </div>
+  </div>
+  <a class="backlink" href="../index.html">&larr; All notes</a>
+</div>
+</body></html>

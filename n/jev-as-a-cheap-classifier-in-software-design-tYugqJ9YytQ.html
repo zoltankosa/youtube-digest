@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Jev as a cheap classifier in software design</title>
+<link rel="stylesheet" href="../style.css?v=e65fb5e2">
+</head>
+<body>
+<div class="wrap reading">
+  <header class="top">
+    <h1><a href="../index.html">YouTube Digest</a></h1>
+    <span class="stamp">Ai podcasts</span>
+  </header>
+  <article class="note">
+    <h1 class="title">Jev as a cheap classifier in software design</h1>
+    <p class="meta">2026-09-28 <span class="sep">/</span> <a href="https://www.youtube.com/watch?v=tYugqJ9YytQ" target="_blank" rel="noopener">Watch</a></p>
+    <h3>Use</h3>
+<ol>
+<li><strong>Find the "pick-one" LLM calls in your own setup and test Jev on them</strong> — any step where an LLM reads messy text and only outputs a label, score or yes/no (inbox triage, ticket routing, lead scoring). The speaker's suggested prompt for your coding agent: find where asking an LLM to choose among fixed outcomes is wasteful, build a Jev version, then compare results, speed and cost.</li>
+<li><strong>Measure accuracy on your own labeled examples before switching</strong> — the video sells cost and speed. Independent tests show Jev usually trails the best LLMs on accuracy, so check the error rate on your task, not just the bill.</li>
+<li><strong>Add checks you skipped because they were too expensive</strong> — e.g. a safe/unsafe/ask-a-human check on every agent command, or an urgency score on every row of a sheet. At about $42 per million 1,000-token calls, per-step checks become affordable.</li>
+</ol>
+<h3>Bottom line</h3>
+<p><strong>Jev is a general-purpose classifier: you give it messy text and a fixed list of answers, and it returns a score for each answer, roughly 100x cheaper than asking an LLM.</strong> The speaker sees it as a third building block next to normal code and LLMs. Its biggest effect is the many small judgments that were never worth paying for before.</p>
+<h3>Key ideas</h3>
+<ul>
+<li><strong>Many AI jobs are "complicated text in, simple choice out"</strong> — these are classifier problems that people have been solving with expensive text-writing LLMs.<span class="ts">2:37</span></li>
+<li><strong>Old machine-learning classifiers needed custom data and training for every task</strong> — so only big platforms could afford them, and millions of small judgments never got automated. Jev handles new categories from a plain description, with no training.<span class="ts">5:47</span></li>
+<li><strong>Pattern 1: Jev sits between messy input and existing code</strong> — it tags a ticket or email (category, urgency, churn risk), and ordinary code routes it. An LLM is only called to write the reply.<span class="ts">13:33</span></li>
+<li><strong>Pattern 2: Jev narrows big piles down to what matters</strong> — e.g. picking the top 100 of 10,000 immunology research questions. It chooses where to look; it doesn't solve the problem.<span class="ts">17:11</span></li>
+<li><strong>Pattern 3: Jev picks the next step, and LLMs become tools inside the loop</strong> — at each step it chooses: run a tool, call a cheap LLM, call a frontier model, or ask a human. The same idea drives a browser agent: choose one button or link from a short list.<span class="ts">18:45</span></li>
+<li><strong>Pattern 4: no LLM at all, just live interpretation</strong> — type "urgency" as a spreadsheet column header and Jev scores every row. Normal formulas can then combine that judgment with dates and amounts.<span class="ts">21:20</span></li>
+<li><strong>Cheaper judgment means more judgment, not just smaller bills (Jevons paradox)</strong> — checks done once per document become daily, per section, or per agent step. The speaker argues this also creates more work for LLMs, through the exceptions it surfaces.<span class="ts">27:01</span></li>
+</ul>
+<h3>Reality check</h3>
+<ul>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">record adoption on Vercel's AI Gateway — Vercel reported more than twice as many paid teams in the first 24 hours as any earlier model launch on its gateway.</span></li>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">pricing (4.2 cents per million input tokens, output free; 10,000 calls of 1,000 tokens cost about 42 cents) — matches the listed rate of about $0.042 per million input tokens, and the math checks out.</span></li>
+<li class="v"><span class="verdict v-mid">Mixed</span><span class="v-body">"100x faster, 100x cheaper than an LLM" — these are TypeSafe's own figures from its own tests ("up to" 194x faster, 445x cheaper). Independent studies confirm a large cost gap (about 35–44x on social-science labeling), not always 100x.</span></li>
+<li class="v"><span class="verdict v-mid">Mixed</span><span class="v-body">"in most cases you're going to want to use Jev" — independent tests show the cost advantage holds but accuracy often doesn't. In a legal-document test, all seven LLMs scored higher. In a social-science test, Jev trailed similarly priced open models.</span></li>
+<li class="v"><span class="verdict v-mid">Mixed</span><span class="v-body">tax documents "34x cheaper, 6x faster" — this comes from one developer's post on X, with no accuracy figures published.</span></li>
+<li class="v"><span class="verdict v-mid">Mixed</span><span class="v-body">"one of the biggest events in the history of computer science" — this is opinion, not evidence. The speaker also sells a guide and "recipe cards" in the video description.</span></li>
+</ul>
+  </article>
+  
+  <div class="watch">
+    <p class="label">Watch</p>
+    <div class="embed">
+      <iframe src="https://www.youtube-nocookie.com/embed/tYugqJ9YytQ"
+              title="Jev as a cheap classifier in software design" loading="lazy" allowfullscreen
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+    </div>
+  </div>
+  <a class="backlink" href="../index.html">&larr; All notes</a>
+</div>
+</body></html>

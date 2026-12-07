@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Why Claude Code burns tokens and seven fixes</title>
+<link rel="stylesheet" href="../style.css?v=e65fb5e2">
+</head>
+<body>
+<div class="wrap reading">
+  <header class="top">
+    <h1><a href="../index.html">YouTube Digest</a></h1>
+    <span class="stamp">Ai podcasts</span>
+  </header>
+  <article class="note">
+    <h1 class="title">Why Claude Code burns tokens and seven fixes</h1>
+    <p class="meta">2026-09-28 <span class="sep">/</span> <a href="https://www.youtube.com/watch?v=kHtOSJRUkLs" target="_blank" rel="noopener">Watch</a></p>
+    <h3>Use</h3>
+<ol>
+<li><strong>Run `/usage` before any audit prompt</strong> — the video's fix list all comes down to one cost: history re-sent every turn. `/usage` already ranks what eats your plan by skill, subagent and MCP server, and `f` applies its fixes. That does the video's paste-in audit prompt's job for free.</li>
+<li><strong>Make `/clear` the default between unrelated jobs</strong> — `/rename` the session first so `/resume` can bring it back. The video ranks this as the biggest saving, and Anthropic's cost docs agree.</li>
+<li><strong>Check that `look`/`scout` delegation pays off</strong> — a subagent only saves tokens when its output is large, you won't need the detail again, and the main session runs on for many more turns. In a session that ends soon after delegating, it costs extra.</li>
+</ol>
+<h3>Bottom line</h3>
+<p><strong>Almost all usage is the model re-reading the conversation, not what you type.</strong> So the fixes that matter shrink or protect that history: clear between tasks, keep the cache intact, and keep bulky output out.</p>
+<h3>Key ideas</h3>
+<ul>
+<li><strong>Every turn re-sends the whole conversation</strong> — a 3,000-token file read at turn 4 of 40 is paid 37 more times, cached or not.<span class="ts">0:32</span></li>
+<li><strong>`/clear` beats every other fix</strong> — other fixes trim one part of the context; clearing resets the base they're all a fraction of. The speaker says 96% of his spend was re-reading history.<span class="ts">2:34</span></li>
+<li><strong>Switching model mid-session throws away the cache</strong> — the cache is tied to the model, so the whole history is re-read at full price. Pick model and effort at the start; to save money, start on the cheaper model.<span class="ts">4:08</span></li>
+<li><strong>Filter command output before the agent sees it</strong> — an 800-line install log stays in context until you clear. A hook that trims output is a one-time setup, and Anthropic's docs ship an example.<span class="ts">6:12</span></li>
+<li><strong>Disable MCP servers you haven't used in a month</strong> — tool search (deferred loading) is on by default, but each connected server still adds to the tool index. Check `/context` shows tools as "deferred".<span class="ts">7:47</span></li>
+<li><strong>Subagents move tokens, they don't save them</strong> — in his example the subagent spent ~9,800 tokens to keep 5,700 out of the main context. Set routine subagents and skills to Haiku instead of switching the main model.<span class="ts">9:53</span></li>
+<li><strong>Scheduled tasks re-send the full context on every fire</strong> — when the gap between fires exceeds the cache lifetime, each fire pays full price. A task attached to a bloated session is the hidden bill.<span class="ts">13:02</span></li>
+<li><strong>Screenshots and PDFs cost more than pasted text</strong> — a screen capture is ~2,700 tokens, and a PDF page is billed as text and as an image. Convert to plain text first. Prompt length barely matters.<span class="ts">15:37</span></li>
+</ul>
+<h3>Reality check</h3>
+<ul>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">Model switches and fast mode rebuild the cache; editing files, CLAUDE.md, skills, rewind and subagents don't — Claude Code's prompt-caching docs list exactly this.</span></li>
+<li class="v"><span class="verdict v-mid">Mixed</span><span class="v-body">Changing effort level breaks the cache — true on most models, but on a subscription Opus 5.5, Sonnet 5.5 and Haiku 5.5 keep the cache.</span></li>
+<li class="v"><span class="verdict v-no">False</span><span class="v-body">`/compact` is "the single most expensive message" — the docs say that with a warm cache the summary request reads from cache and costs a fraction of the context size. It's only expensive on a cold or resumed session. Compaction buys continuity, not savings, as he says.</span></li>
+<li class="v"><span class="verdict v-mid">Mixed</span><span class="v-body">Docs call upgrading then resuming "the most expensive request" — no such wording found. A resumed session keeps its original system prompt by default; the docs' "costs the most" line is about `/compact` on a resumed session.</span></li>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">1-hour cache on subscription; scheduled tasks send full context — true for the main conversation within plan usage. Subagents and API keys get 5 minutes.</span></li>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">MCP figures (GitHub ~26K, Slack ~21K tokens; tool search cuts ~85%) — from Anthropic's advanced-tool-use post, measured by Anthropic.</span></li>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">Agents use ~4x and multi-agent systems ~15x the tokens of chat — Anthropic's multi-agent research post, quoted widely.</span></li>
+<li class="v"><span class="verdict v-ok">Supported</span><span class="v-body">PDF pages cost 1,500–3,000 text tokens plus an image — Anthropic's PDF docs.</span></li>
+<li class="v"><span class="verdict v-mid">Mixed</span><span class="v-body">Background idle use is "under 4 cents a session" — the current cost docs don't give this figure. They list idle recaps, idle compaction and prompt suggestions as real background use.</span></li>
+<li class="v"><span class="verdict v-mid">Mixed</span><span class="v-body">"0.01% of my bill was what I typed" — one person's logs, not a general rule. The direction matches the docs' explanation.</span></li>
+</ul>
+  </article>
+  
+  <div class="watch">
+    <p class="label">Watch</p>
+    <div class="embed">
+      <iframe src="https://www.youtube-nocookie.com/embed/kHtOSJRUkLs"
+              title="Why Claude Code burns tokens and seven fixes" loading="lazy" allowfullscreen
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+    </div>
+  </div>
+  <a class="backlink" href="../index.html">&larr; All notes</a>
+</div>
+</body></html>
